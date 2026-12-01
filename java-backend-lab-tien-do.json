@@ -48,6 +48,45 @@
     },
     "W05-R02": {
       "status": "done"
+    },
+    "W05-D3-A": {
+      "status": "done"
+    },
+    "W05-D3-B": {
+      "status": "done"
+    },
+    "W05-D3": {
+      "status": "done"
+    },
+    "W05-D4": {
+      "status": "done"
+    },
+    "W05-D4-A": {
+      "status": "done"
+    },
+    "W05-D4-B": {
+      "status": "done"
+    },
+    "W05-D5-A": {
+      "status": "done"
+    },
+    "W05-D5": {
+      "status": "done"
+    },
+    "W05-D5-B": {
+      "status": "done"
+    },
+    "W05-R03": {
+      "status": "done"
+    },
+    "W05-R04": {
+      "status": "done"
+    },
+    "W05-R05": {
+      "status": "done"
+    },
+    "W05": {
+      "status": "done"
     }
   }
 }
