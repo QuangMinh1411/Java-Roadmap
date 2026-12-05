@@ -87,6 +87,78 @@
     },
     "W05": {
       "status": "done"
+    },
+    "W05-D6-A": {
+      "status": "done"
+    },
+    "W05-D6-B": {
+      "status": "done"
+    },
+    "W05-D6": {
+      "status": "done"
+    },
+    "W06-D1-A": {
+      "status": "done"
+    },
+    "W06-D1-B": {
+      "status": "done"
+    },
+    "W06-D1": {
+      "status": "done"
+    },
+    "W06-D2": {
+      "status": "done"
+    },
+    "W06-D2-A": {
+      "status": "done"
+    },
+    "W06-D2-B": {
+      "status": "done"
+    },
+    "W06-R01": {
+      "status": "done"
+    },
+    "W06-D3-A": {
+      "status": "done"
+    },
+    "W06-D3-B": {
+      "status": "done"
+    },
+    "W06-D3": {
+      "status": "done"
+    },
+    "W06-D4": {
+      "status": "done"
+    },
+    "W06-D4-A": {
+      "status": "done"
+    },
+    "W06-D4-B": {
+      "status": "done"
+    },
+    "W06-D5": {
+      "status": "done"
+    },
+    "W06-D5-A": {
+      "status": "done"
+    },
+    "W06-D5-B": {
+      "status": "done"
+    },
+    "W06-R02": {
+      "status": "done"
+    },
+    "W06-R03": {
+      "status": "done"
+    },
+    "W06-R04": {
+      "status": "done"
+    },
+    "W06-R05": {
+      "status": "done"
+    },
+    "W06": {
+      "status": "done"
     }
   }
 }
