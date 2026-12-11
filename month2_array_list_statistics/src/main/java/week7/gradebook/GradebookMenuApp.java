@@ -34,7 +34,7 @@ public class GradebookMenuApp {
         GradebookService service = new GradebookService();
         GradebookMenuApp app = new GradebookMenuApp(service);
 
-        if (args.length > 0 && "--interactive".equalsIgnoreCase(args[0])) {
+        if (args != null && args.length > 0 && "--interactive".equalsIgnoreCase(args[0])) {
             try (Scanner scanner = new Scanner(System.in)) {
                 app.runMenu(scanner, false);
             }
@@ -95,10 +95,15 @@ public class GradebookMenuApp {
     /**
      * Vòng lặp menu chính — mọi thao tác nghiệp vụ đều ủy quyền cho {@link GradebookService}.
      *
-     * @param scanner   nguồn đọc lệnh
+     * @param scanner   nguồn đọc lệnh (không được {@code null})
      * @param echoInput in lại giá trị nhập khi chạy kịch bản tự động để dễ theo dõi
+     * @throws IllegalArgumentException nếu {@code scanner} là {@code null}
      */
     public void runMenu(Scanner scanner, boolean echoInput) {
+        if (scanner == null) {
+            throw new IllegalArgumentException("Scanner không được null.");
+        }
+
         boolean running = true;
         while (running) {
             printMenu();
@@ -107,10 +112,10 @@ public class GradebookMenuApp {
                 break;
             }
             switch (choice) {
-                case "1" -> handleAddStudent(scanner, echoInput);
-                case "2" -> handleAddCourse(scanner, echoInput);
-                case "3" -> handleEnroll(scanner, echoInput);
-                case "4" -> handleFindStudent(scanner, echoInput);
+                case "1" -> running = handleAddStudent(scanner, echoInput);
+                case "2" -> running = handleAddCourse(scanner, echoInput);
+                case "3" -> running = handleEnroll(scanner, echoInput);
+                case "4" -> running = handleFindStudent(scanner, echoInput);
                 case "5" -> handleSummary();
                 case "0" -> {
                     System.out.println("Thoát menu sổ điểm.");
@@ -133,10 +138,19 @@ public class GradebookMenuApp {
                 0. Thoát""");
     }
 
-    private void handleAddStudent(Scanner scanner, boolean echoInput) {
+    private boolean handleAddStudent(Scanner scanner, boolean echoInput) {
         String id = readLine(scanner, "  Nhập mã sinh viên: ", echoInput);
+        if (id == null) {
+            return false;
+        }
         String name = readLine(scanner, "  Nhập tên sinh viên: ", echoInput);
+        if (name == null) {
+            return false;
+        }
         String rawScore = readLine(scanner, "  Nhập điểm [0-10]: ", echoInput);
+        if (rawScore == null) {
+            return false;
+        }
 
         try {
             double score = Double.parseDouble(rawScore);
@@ -147,12 +161,22 @@ public class GradebookMenuApp {
         } catch (IllegalArgumentException ex) {
             System.out.println("  [TỪ CHỐI] " + ex.getMessage());
         }
+        return true;
     }
 
-    private void handleAddCourse(Scanner scanner, boolean echoInput) {
+    private boolean handleAddCourse(Scanner scanner, boolean echoInput) {
         String code = readLine(scanner, "  Nhập mã môn học: ", echoInput);
+        if (code == null) {
+            return false;
+        }
         String title = readLine(scanner, "  Nhập tên môn học: ", echoInput);
+        if (title == null) {
+            return false;
+        }
         String rawCredits = readLine(scanner, "  Nhập số tín chỉ: ", echoInput);
+        if (rawCredits == null) {
+            return false;
+        }
 
         try {
             int credits = Integer.parseInt(rawCredits);
@@ -163,11 +187,18 @@ public class GradebookMenuApp {
         } catch (IllegalArgumentException ex) {
             System.out.println("  [TỪ CHỐI] " + ex.getMessage());
         }
+        return true;
     }
 
-    private void handleEnroll(Scanner scanner, boolean echoInput) {
+    private boolean handleEnroll(Scanner scanner, boolean echoInput) {
         String studentId = readLine(scanner, "  Nhập mã sinh viên cần đăng ký: ", echoInput);
+        if (studentId == null) {
+            return false;
+        }
         String courseCode = readLine(scanner, "  Nhập mã môn học: ", echoInput);
+        if (courseCode == null) {
+            return false;
+        }
 
         try {
             Enrollment enrollment = service.enroll(studentId, courseCode);
@@ -175,17 +206,22 @@ public class GradebookMenuApp {
         } catch (IllegalArgumentException ex) {
             System.out.println("  [TỪ CHỐI] " + ex.getMessage());
         }
+        return true;
     }
 
-    private void handleFindStudent(Scanner scanner, boolean echoInput) {
+    private boolean handleFindStudent(Scanner scanner, boolean echoInput) {
         String id = readLine(scanner, "  Nhập mã sinh viên cần tìm: ", echoInput);
-        Optional<Student> found = service.findStudent(id);
+        if (id == null) {
+            return false;
+        }
 
+        Optional<Student> found = service.findStudent(id);
         if (found.isPresent()) {
             System.out.println("  [TÌM THẤY] " + found.get());
         } else {
             System.out.println("  [KHÔNG CÓ] Không tìm thấy sinh viên có mã '" + id + "'.");
         }
+        return true;
     }
 
     private void handleSummary() {
@@ -202,6 +238,7 @@ public class GradebookMenuApp {
     private static String readLine(Scanner scanner, String prompt, boolean echoInput) {
         System.out.print(prompt);
         if (!scanner.hasNextLine()) {
+            System.out.println();
             return null;
         }
         String line = scanner.nextLine().strip();

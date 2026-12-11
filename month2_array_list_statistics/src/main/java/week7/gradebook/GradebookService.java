@@ -1,11 +1,12 @@
 package week7.gradebook;
 
 import java.time.LocalDate;
-import java.util.ArrayList;
 import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.Set;
 
 /**
  * Lớp Dịch vụ (Service Layer): {@code GradebookService} điều phối toàn bộ nghiệp vụ sổ điểm
@@ -22,13 +23,13 @@ import java.util.Optional;
 public class GradebookService {
     private final Map<String, Student> studentsById = new LinkedHashMap<>();
     private final Map<String, Course> coursesByCode = new LinkedHashMap<>();
-    private final List<Enrollment> enrollments = new ArrayList<>();
+    private final Set<Enrollment> enrollments = new LinkedHashSet<>();
 
     /**
-     * Thêm sinh viên mới với điểm mặc định {@code 0.0}.
+     * Thêm sinh viên mới với điểm mặc định {@link Student#MIN_SCORE}.
      */
     public Student addStudent(String id, String name) {
-        return addStudent(id, name, 0.0);
+        return addStudent(id, name, Student.MIN_SCORE);
     }
 
     /**
@@ -75,27 +76,33 @@ public class GradebookService {
      * @param studentId  mã sinh viên đã tồn tại
      * @param courseCode mã môn học đã tồn tại
      * @return đối tượng {@link Enrollment} vừa tạo
-     * @throws IllegalArgumentException nếu sinh viên hoặc môn học không tồn tại, hoặc đã đăng ký trước đó
+     * @throws IllegalArgumentException nếu dữ liệu trống/null, sinh viên hoặc môn học không tồn tại, hoặc đã đăng ký trước đó
      */
     public Enrollment enroll(String studentId, String courseCode) {
-        Student student = findStudent(studentId)
-                .orElseThrow(() -> new IllegalArgumentException(
-                        "Không thể đăng ký: không tìm thấy sinh viên mã '" + safeLabel(studentId) + "'."));
+        if (studentId == null || studentId.isBlank()) {
+            throw new IllegalArgumentException(
+                    "Không thể đăng ký: mã sinh viên không được null hoặc chỉ chứa khoảng trắng.");
+        }
+        if (courseCode == null || courseCode.isBlank()) {
+            throw new IllegalArgumentException(
+                    "Không thể đăng ký: mã môn học không được null hoặc chỉ chứa khoảng trắng.");
+        }
 
-        Course course = findCourse(courseCode)
+        String normalizedStudentId = Student.normalizeId(studentId);
+        Student student = findStudent(normalizedStudentId)
                 .orElseThrow(() -> new IllegalArgumentException(
-                        "Không thể đăng ký: không tìm thấy môn học mã '" + safeLabel(courseCode) + "'."));
+                        "Không thể đăng ký: không tìm thấy sinh viên mã '" + normalizedStudentId + "'."));
 
-        boolean alreadyEnrolled = enrollments.stream()
-                .anyMatch(e -> e.getStudent().getId().equals(student.getId())
-                        && e.getCourse().getCode().equals(course.getCode()));
-        if (alreadyEnrolled) {
+        String normalizedCourseCode = Course.normalizeCode(courseCode);
+        Course course = findCourse(normalizedCourseCode)
+                .orElseThrow(() -> new IllegalArgumentException(
+                        "Không thể đăng ký: không tìm thấy môn học mã '" + normalizedCourseCode + "'."));
+
+        Enrollment enrollment = new Enrollment(student, course, LocalDate.now());
+        if (!enrollments.add(enrollment)) {
             throw new IllegalArgumentException(
                     "Sinh viên '" + student.getId() + "' đã đăng ký môn '" + course.getCode() + "' trước đó.");
         }
-
-        Enrollment enrollment = new Enrollment(student, course, LocalDate.now());
-        enrollments.add(enrollment);
         return enrollment;
     }
 
@@ -135,9 +142,5 @@ public class GradebookService {
     /** Trả về bản sao bất biến danh sách đăng ký môn học. */
     public List<Enrollment> listEnrollments() {
         return List.copyOf(enrollments);
-    }
-
-    private static String safeLabel(String value) {
-        return value == null ? "null" : value.strip();
     }
 }

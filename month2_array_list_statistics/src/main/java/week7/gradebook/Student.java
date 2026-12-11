@@ -1,6 +1,7 @@
 package week7.gradebook;
 
 import java.util.Locale;
+import java.util.Objects;
 
 /**
  * Thực thể Domain: {@code Student} đại diện cho một sinh viên trong sổ điểm.
@@ -21,7 +22,7 @@ public class Student {
     private double score;
 
     public Student(String id, String name) {
-        this(id, name, 0.0);
+        this(id, name, MIN_SCORE);
     }
 
     public Student(String id, String name, double score) {
@@ -66,16 +67,34 @@ public class Student {
     }
 
     private static double requireValidScore(double score) {
-        if (Double.isNaN(score) || score < MIN_SCORE || score > MAX_SCORE) {
+        if (!Double.isFinite(score) || score < MIN_SCORE || score > MAX_SCORE) {
             throw new IllegalArgumentException(
-                    String.format("Điểm (score) phải nằm trong đoạn [%.0f, %.0f], nhận được: %s",
+                    String.format(Locale.ROOT,
+                            "Điểm (score) phải nằm trong đoạn [%.0f, %.0f], nhận được: %s",
                             MIN_SCORE, MAX_SCORE, score));
         }
-        return score;
+        return score == 0.0 ? 0.0 : score;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) {
+            return true;
+        }
+        if (o == null || getClass() != o.getClass()) {
+            return false;
+        }
+        Student other = (Student) o;
+        return id.equals(other.id);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hashCode(id);
     }
 
     @Override
     public String toString() {
-        return String.format("Student{id='%s', name='%s', score=%.1f}", id, name, score);
+        return String.format(Locale.ROOT, "Student{id='%s', name='%s', score=%.1f}", id, name, score);
     }
 }

@@ -1,10 +1,14 @@
 package week7.gradebook;
 
 import java.time.LocalDate;
+import java.util.Locale;
+import java.util.Objects;
 
 /**
  * Thực thể Domain: {@code Enrollment} áp dụng quan hệ Hợp thành (Composition — has-a, Chương 8 Mục 8.13)
  * để liên kết một đối tượng {@link Student} với một đối tượng {@link Course} và ngày đăng ký.
+ * <p>
+ * Định danh tự nhiên của một lượt đăng ký là cặp {@code (student, course)}.
  */
 public class Enrollment {
     private final Student student;
@@ -39,8 +43,25 @@ public class Enrollment {
     }
 
     @Override
+    public boolean equals(Object o) {
+        if (this == o) {
+            return true;
+        }
+        if (o == null || getClass() != o.getClass()) {
+            return false;
+        }
+        Enrollment other = (Enrollment) o;
+        return student.equals(other.student) && course.equals(other.course);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(student, course);
+    }
+
+    @Override
     public String toString() {
-        return String.format("Enrollment{student=%s (%s), course=%s (%s), date=%s}",
+        return String.format(Locale.ROOT, "Enrollment{student=%s (%s), course=%s (%s), date=%s}",
                 student.getId(), student.getName(), course.getCode(), course.getTitle(), enrolledDate);
     }
 }
