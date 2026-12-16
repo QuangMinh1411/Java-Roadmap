@@ -1,0 +1,204 @@
+{
+  "schema_version": 1,
+  "diagram_type": "class",
+  "meta": {
+    "title": "Cùng interface, hai cách xếp loại",
+    "output": "month2_array_list_statistics/src/main/java/project/visualization/policies.html",
+    "quality_profile": "showcase",
+    "repository": {
+      "url": "https://github.com/QuangMinh1411/Java-Roadmap.git",
+      "revision": "33e134a18e36d490ca3964f65cbac60cce9b80c5",
+      "link_mode": "local-only"
+    }
+  },
+  "layout": {
+    "mode": "grid",
+    "gapX": 100,
+    "gapY": 95
+  },
+  "types": [
+    {
+      "id": "cli",
+      "label": "GradebookCli",
+      "kind": "class",
+      "row": 0,
+      "col": 0,
+      "sublabel": "Giữ chính sách của phiên hiện tại",
+      "sources": [
+        {
+          "path": "month2_array_list_statistics/src/main/java/project/GradebookCli.java",
+          "line": 7,
+          "end_line": 9
+        },
+        {
+          "path": "month2_array_list_statistics/src/main/java/project/GradebookCli.java",
+          "line": 91,
+          "end_line": 98
+        },
+        {
+          "path": "month2_array_list_statistics/src/main/java/project/GradebookCli.java",
+          "line": 112,
+          "end_line": 122
+        }
+      ],
+      "attributes": [
+        {
+          "name": "book",
+          "type": "GradebookService",
+          "visibility": "private"
+        },
+        {
+          "name": "policy",
+          "type": "GradingPolicy",
+          "visibility": "private"
+        }
+      ],
+      "methods": []
+    },
+    {
+      "id": "contract",
+      "label": "GradingPolicy",
+      "kind": "interface",
+      "row": 0,
+      "col": 1,
+      "sublabel": "Hợp đồng xếp loại",
+      "sources": [
+        {
+          "path": "month2_array_list_statistics/src/main/java/project/GradingPolicy.java",
+          "line": 3,
+          "end_line": 5
+        }
+      ],
+      "attributes": [],
+      "methods": [
+        {
+          "name": "classify",
+          "parameters": "average: double",
+          "returns": "String",
+          "visibility": "public",
+          "abstract": true
+        }
+      ]
+    },
+    {
+      "id": "service",
+      "label": "GradebookService",
+      "kind": "class",
+      "row": 1,
+      "col": 0,
+      "sublabel": "Tính trung bình rồi ủy quyền",
+      "sources": [
+        {
+          "path": "month2_array_list_statistics/src/main/java/project/GradebookService.java",
+          "line": 116,
+          "end_line": 140
+        }
+      ],
+      "attributes": [],
+      "methods": [
+        {
+          "name": "weightedAverage",
+          "returns": "double",
+          "visibility": "public"
+        },
+        {
+          "name": "evaluate",
+          "returns": "Evaluation",
+          "visibility": "public"
+        }
+      ]
+    },
+    {
+      "id": "three",
+      "label": "ThreeLevels",
+      "kind": "class",
+      "row": 1,
+      "col": 1,
+      "sublabel": "Dưới 5 / từ 5 / từ 8",
+      "sources": [
+        {
+          "path": "month2_array_list_statistics/src/main/java/project/GradingPolicy.java",
+          "line": 7,
+          "end_line": 15
+        }
+      ],
+      "attributes": [],
+      "methods": [
+        {
+          "name": "classify",
+          "returns": "String",
+          "visibility": "public"
+        }
+      ]
+    },
+    {
+      "id": "eight",
+      "label": "PassFromEight",
+      "kind": "class",
+      "row": 1,
+      "col": 2,
+      "sublabel": "Đạt khi trung bình từ 8",
+      "sources": [
+        {
+          "path": "month2_array_list_statistics/src/main/java/project/GradingPolicy.java",
+          "line": 17,
+          "end_line": 22
+        }
+      ],
+      "attributes": [],
+      "methods": [
+        {
+          "name": "classify",
+          "returns": "String",
+          "visibility": "public"
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "id": "book",
+      "to": "service",
+      "kind": "association",
+      "from": "cli",
+      "label": "book"
+    },
+    {
+      "id": "policy",
+      "to": "contract",
+      "kind": "association",
+      "from": "cli",
+      "label": "policy"
+    },
+    {
+      "id": "delegate",
+      "to": "contract",
+      "kind": "dependency",
+      "from": "service",
+      "label": "classify"
+    },
+    {
+      "id": "impl-three",
+      "to": "contract",
+      "kind": "realization",
+      "from": "three"
+    },
+    {
+      "id": "impl-eight",
+      "to": "contract",
+      "kind": "realization",
+      "from": "eight"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "violet",
+      "title": "Kiểu khai báo và kiểu thực tế",
+      "items": [
+        "Biến policy luôn có kiểu khai báo GradingPolicy.",
+        "policy tam gán new PassFromEight() cho biến này.",
+        "JVM chọn classify theo đối tượng thực tế khi evaluate chạy."
+      ]
+    }
+  ]
+}

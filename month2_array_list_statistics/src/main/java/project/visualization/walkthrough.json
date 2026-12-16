@@ -1,0 +1,572 @@
+{
+  "schema_version": 1,
+  "kind": "story-choreography",
+  "title": "Gradebook · Từng bước từ đối tượng đến đa hình",
+  "caption": "Theo dõi S001, JAVA 8 × 2 tín chỉ và SQL 6 × 1 tín chỉ. Mô phỏng giải thích mã Java đã có trong project.",
+  "locale": "vi",
+  "loop": false,
+  "views": [
+    {
+      "id": "domain",
+      "type": "class",
+      "input": "domain.json"
+    },
+    {
+      "id": "policies",
+      "type": "class",
+      "input": "policies.json"
+    },
+    {
+      "id": "flow",
+      "type": "workflow",
+      "input": "flow.json"
+    }
+  ],
+  "steps": [
+    {
+      "view": "domain",
+      "title": "01 · Khởi tạo một phiên",
+      "body": "new GradebookCli() gọi fixture. Fixture tạo 10 sinh viên, 3 môn và 29 đăng ký có điểm. Dữ liệu chỉ tồn tại trong bộ nhớ.",
+      "focus": [
+        "service"
+      ],
+      "duration": 8,
+      "detail": {
+        "nodes": [
+          "service"
+        ],
+        "title": "GradebookFixture.java",
+        "path": "month2_array_list_statistics/src/main/java/project/GradebookFixture.java",
+        "lines": [
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13
+        ],
+        "highlight": [
+          12,
+          13
+        ]
+      }
+    },
+    {
+      "view": "domain",
+      "title": "02 · Một đăng ký nối hai đối tượng",
+      "body": "S001 có JAVA 8 điểm và SQL 6 điểm. Hai Enrollment cùng tham chiếu S001. Course JAVA được chia sẻ với các sinh viên khác.",
+      "focus": [
+        "student",
+        "enrollment",
+        "course"
+      ],
+      "duration": 8,
+      "detail": {
+        "nodes": [
+          "student",
+          "enrollment",
+          "course"
+        ],
+        "title": "Enrollment.java",
+        "path": "month2_array_list_statistics/src/main/java/project/Enrollment.java",
+        "lines": [
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18
+        ],
+        "highlight": [
+          17,
+          18
+        ]
+      }
+    },
+    {
+      "view": "domain",
+      "title": "03 · Đăng ký trước, ghi điểm sau",
+      "body": "enroll tra mã sinh viên và môn, từ chối cặp trùng. Đăng ký mới có OptionalDouble.empty(), khác với điểm 0.",
+      "focus": [
+        "service",
+        "enrollment"
+      ],
+      "duration": 8,
+      "detail": {
+        "nodes": [
+          "service",
+          "enrollment"
+        ],
+        "title": "GradebookService.java",
+        "path": "month2_array_list_statistics/src/main/java/project/GradebookService.java",
+        "lines": [
+          74,
+          75,
+          76,
+          77,
+          78,
+          79,
+          80
+        ],
+        "highlight": [
+          79,
+          80
+        ]
+      }
+    },
+    {
+      "view": "domain",
+      "title": "04 · Điểm 11 không thay thế điểm 8",
+      "body": "updateScore tạo Enrollment mới trước set. Constructor từ chối 11, nên set không chạy. CLI bắt ngoại lệ và tiếp tục đọc lệnh.",
+      "focus": [
+        "enrollment",
+        "service"
+      ],
+      "duration": 8,
+      "detail": {
+        "nodes": [
+          "enrollment",
+          "service"
+        ],
+        "title": "GradebookService.java",
+        "path": "month2_array_list_statistics/src/main/java/project/GradebookService.java",
+        "lines": [
+          83,
+          84,
+          85,
+          86,
+          87,
+          88,
+          89,
+          90,
+          91,
+          92
+        ],
+        "highlight": [
+          91,
+          92
+        ]
+      }
+    },
+    {
+      "view": "policies",
+      "title": "05 · CLI giữ hai tham chiếu",
+      "body": "book trỏ tới cùng sổ điểm trong phiên. policy có kiểu khai báo GradingPolicy, ban đầu trỏ tới đối tượng ThreeLevels.",
+      "focus": [
+        "cli",
+        "contract"
+      ],
+      "duration": 8,
+      "detail": {
+        "nodes": [
+          "cli",
+          "contract"
+        ],
+        "title": "GradebookCli.java",
+        "path": "month2_array_list_statistics/src/main/java/project/GradebookCli.java",
+        "lines": [
+          7,
+          8,
+          9
+        ],
+        "highlight": [
+          8,
+          9
+        ]
+      }
+    },
+    {
+      "view": "flow",
+      "title": "06 · Người dùng nhập xem S001",
+      "body": "showStudent in tên và đăng ký, sau đó gọi book.evaluate(id, policy) với chính sách hiện tại.",
+      "focus": [
+        "show"
+      ],
+      "duration": 8,
+      "detail": {
+        "nodes": [
+          "show"
+        ],
+        "title": "GradebookCli.java",
+        "path": "month2_array_list_statistics/src/main/java/project/GradebookCli.java",
+        "lines": [
+          112,
+          113,
+          114,
+          115,
+          116,
+          117,
+          118,
+          119,
+          120,
+          121
+        ],
+        "highlight": [
+          120,
+          121
+        ]
+      }
+    },
+    {
+      "view": "flow",
+      "title": "07 · Tính trung bình có trọng số",
+      "body": "JAVA đóng góp 16, SQL đóng góp 6. Tổng 22 điểm có trọng số / 3 tín chỉ = 22/3. Làm tròn sáu chữ số chỉ xảy ra khi in.",
+      "focus": [
+        "average"
+      ],
+      "duration": 8,
+      "detail": {
+        "nodes": [
+          "average"
+        ],
+        "title": "GradebookService.java",
+        "path": "month2_array_list_statistics/src/main/java/project/GradebookService.java",
+        "lines": [
+          121,
+          122,
+          123,
+          124,
+          125,
+          126,
+          127,
+          128,
+          129,
+          130,
+          131,
+          132
+        ],
+        "highlight": [
+          131,
+          132
+        ]
+      },
+      "trace": {
+        "edges": [
+          "show-average"
+        ],
+        "action": "trace"
+      }
+    },
+    {
+      "view": "flow",
+      "title": "08 · Chỉ gọi policy khi đủ điểm",
+      "body": "weightedAverage hoàn thành rồi evaluate gọi policy.classify(average). Nếu đăng ký OOP mà chưa có điểm, ngoại lệ chặn bước classify.",
+      "focus": [
+        "choose"
+      ],
+      "duration": 8,
+      "detail": {
+        "nodes": [
+          "choose"
+        ],
+        "title": "GradebookService.java",
+        "path": "month2_array_list_statistics/src/main/java/project/GradebookService.java",
+        "lines": [
+          135,
+          136,
+          137,
+          138,
+          139
+        ],
+        "highlight": [
+          138,
+          139
+        ]
+      },
+      "trace": {
+        "edges": [
+          "average-choose"
+        ],
+        "action": "trace"
+      }
+    },
+    {
+      "view": "flow",
+      "title": "09 · JVM gọi ThreeLevels.classify",
+      "body": "Đối tượng thực tế là ThreeLevels. 22/3 nằm từ 5 đến dưới 8, nên kết quả là đạt. Đây là dynamic dispatch.",
+      "focus": [
+        "three"
+      ],
+      "duration": 8,
+      "detail": {
+        "nodes": [
+          "three"
+        ],
+        "title": "GradingPolicy.java",
+        "path": "month2_array_list_statistics/src/main/java/project/GradingPolicy.java",
+        "lines": [
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14
+        ],
+        "highlight": [
+          13,
+          14
+        ]
+      },
+      "trace": {
+        "edges": [
+          "choose-three"
+        ],
+        "action": "trace"
+      }
+    },
+    {
+      "view": "flow",
+      "title": "10 · Trả Evaluation về CLI",
+      "body": "Evaluation giữ average = 22/3 và classification = đạt. CLI in 7.333333 và đạt.",
+      "focus": [
+        "result"
+      ],
+      "duration": 8,
+      "detail": {
+        "nodes": [
+          "result"
+        ],
+        "title": "GradebookCli.java",
+        "path": "month2_array_list_statistics/src/main/java/project/GradebookCli.java",
+        "lines": [
+          119,
+          120,
+          121
+        ],
+        "highlight": [
+          120,
+          121
+        ]
+      },
+      "trace": {
+        "edges": [
+          "three-result"
+        ],
+        "action": "trace"
+      }
+    },
+    {
+      "view": "policies",
+      "title": "11 · Lệnh policy tam đổi đối tượng",
+      "body": "CLI gán new PassFromEight() cho policy. Lệnh này chưa gọi evaluate và chưa thay đổi bất kỳ điểm hay tín chỉ nào.",
+      "focus": [
+        "cli",
+        "eight"
+      ],
+      "duration": 8,
+      "detail": {
+        "nodes": [
+          "cli",
+          "eight"
+        ],
+        "title": "GradebookCli.java",
+        "path": "month2_array_list_statistics/src/main/java/project/GradebookCli.java",
+        "lines": [
+          91,
+          92,
+          93,
+          94,
+          95,
+          96,
+          97
+        ],
+        "highlight": [
+          96,
+          97
+        ]
+      }
+    },
+    {
+      "view": "policies",
+      "title": "12 · Kiểu interface vẫn giữ nguyên",
+      "body": "ThreeLevels và PassFromEight cùng implements GradingPolicy. Service chỉ cần hợp đồng classify(double), đối tượng được chọn ở CLI.",
+      "focus": [
+        "contract",
+        "three",
+        "eight"
+      ],
+      "duration": 8,
+      "detail": {
+        "nodes": [
+          "contract",
+          "three",
+          "eight"
+        ],
+        "title": "GradingPolicy.java",
+        "path": "month2_array_list_statistics/src/main/java/project/GradingPolicy.java",
+        "lines": [
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20
+        ],
+        "highlight": [
+          19,
+          20
+        ]
+      }
+    },
+    {
+      "view": "flow",
+      "title": "13 · Xem S001 lần nữa",
+      "body": "CLI truyền policy mới. evaluate vẫn tính 22/3 từ dữ liệu cũ, sau đó gọi cùng biểu thức policy.classify(average).",
+      "focus": [
+        "show",
+        "average",
+        "choose"
+      ],
+      "duration": 8,
+      "detail": {
+        "nodes": [
+          "show",
+          "average",
+          "choose"
+        ],
+        "title": "GradebookService.java",
+        "path": "month2_array_list_statistics/src/main/java/project/GradebookService.java",
+        "lines": [
+          135,
+          136,
+          137,
+          138,
+          139
+        ],
+        "highlight": [
+          138,
+          139
+        ]
+      },
+      "trace": {
+        "edges": [
+          "show-average",
+          "average-choose"
+        ],
+        "action": "trace"
+      }
+    },
+    {
+      "view": "flow",
+      "title": "14 · JVM gọi PassFromEight.classify",
+      "body": "Đối tượng thực tế giờ là PassFromEight. 22/3 nhỏ hơn 8 nên trả chưa đạt. Mỗi lần xem chỉ chạy nhánh ứng với policy hiện tại.",
+      "focus": [
+        "eight"
+      ],
+      "duration": 8,
+      "detail": {
+        "nodes": [
+          "eight"
+        ],
+        "title": "GradingPolicy.java",
+        "path": "month2_array_list_statistics/src/main/java/project/GradingPolicy.java",
+        "lines": [
+          17,
+          18,
+          19,
+          20,
+          21
+        ],
+        "highlight": [
+          20,
+          21
+        ]
+      },
+      "trace": {
+        "edges": [
+          "choose-eight"
+        ],
+        "action": "trace"
+      }
+    },
+    {
+      "view": "flow",
+      "title": "15 · Đổi xếp loại, giữ trung bình",
+      "body": "Lần đầu 7.333333 → đạt. Lần sau 7.333333 → chưa đạt. ranking chỉ dùng weightedAverage nên đổi policy cũng giữ nguyên thứ tự.",
+      "focus": [
+        "result"
+      ],
+      "duration": 8,
+      "detail": {
+        "nodes": [
+          "result"
+        ],
+        "title": "GradebookService.java",
+        "path": "month2_array_list_statistics/src/main/java/project/GradebookService.java",
+        "lines": [
+          144,
+          145,
+          146,
+          147,
+          148,
+          149,
+          150
+        ],
+        "highlight": [
+          149,
+          150
+        ]
+      },
+      "trace": {
+        "edges": [
+          "eight-result"
+        ],
+        "action": "trace"
+      }
+    },
+    {
+      "view": "policies",
+      "title": "16 · Thử policy ba để quay lại",
+      "body": "Gõ policy ba rồi xem S001 trong CLI để lại nhận đạt. Strategy cho phép thay thuật toán xếp loại qua cùng một interface.",
+      "focus": [
+        "cli",
+        "contract",
+        "three"
+      ],
+      "duration": 8,
+      "detail": {
+        "nodes": [
+          "cli",
+          "contract",
+          "three"
+        ],
+        "title": "GradebookCli.java",
+        "path": "month2_array_list_statistics/src/main/java/project/GradebookCli.java",
+        "lines": [
+          91,
+          92,
+          93,
+          94,
+          95,
+          96,
+          97
+        ],
+        "highlight": [
+          96,
+          97
+        ]
+      }
+    }
+  ]
+}

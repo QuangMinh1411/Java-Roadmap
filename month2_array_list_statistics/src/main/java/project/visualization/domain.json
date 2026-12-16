@@ -1,0 +1,183 @@
+{
+  "schema_version": 1,
+  "diagram_type": "class",
+  "meta": {
+    "title": "Điểm thuộc từng lượt đăng ký",
+    "output": "month2_array_list_statistics/src/main/java/project/visualization/domain.html",
+    "quality_profile": "showcase",
+    "repository": {
+      "url": "https://github.com/QuangMinh1411/Java-Roadmap.git",
+      "revision": "33e134a18e36d490ca3964f65cbac60cce9b80c5",
+      "link_mode": "local-only"
+    }
+  },
+  "layout": {
+    "mode": "grid",
+    "gapX": 90,
+    "gapY": 90
+  },
+  "types": [
+    {
+      "id": "service",
+      "label": "GradebookService",
+      "kind": "class",
+      "row": 0,
+      "col": 1,
+      "sublabel": "Quản lý dữ liệu trong bộ nhớ",
+      "sources": [
+        {
+          "path": "month2_array_list_statistics/src/main/java/project/GradebookService.java",
+          "line": 15,
+          "end_line": 32
+        },
+        {
+          "path": "month2_array_list_statistics/src/main/java/project/GradebookService.java",
+          "line": 74,
+          "end_line": 113
+        }
+      ],
+      "attributes": [
+        {
+          "name": "enrollments",
+          "type": "List<Enrollment>",
+          "visibility": "private"
+        }
+      ],
+      "methods": [
+        {
+          "name": "enroll",
+          "returns": "void",
+          "visibility": "public"
+        },
+        {
+          "name": "updateScore",
+          "returns": "void",
+          "visibility": "public"
+        }
+      ]
+    },
+    {
+      "id": "student",
+      "label": "Student",
+      "kind": "record",
+      "row": 1,
+      "col": 0,
+      "sublabel": "Một sinh viên có nhiều đăng ký",
+      "sources": [
+        {
+          "path": "month2_array_list_statistics/src/main/java/project/Student.java",
+          "line": 5,
+          "end_line": 19
+        }
+      ],
+      "attributes": [
+        {
+          "name": "id",
+          "type": "String",
+          "visibility": "private"
+        },
+        {
+          "name": "name",
+          "type": "String",
+          "visibility": "private"
+        }
+      ],
+      "methods": []
+    },
+    {
+      "id": "enrollment",
+      "label": "Enrollment",
+      "kind": "record",
+      "row": 1,
+      "col": 1,
+      "sublabel": "Một sinh viên · một môn · một điểm",
+      "sources": [
+        {
+          "path": "month2_array_list_statistics/src/main/java/project/Enrollment.java",
+          "line": 8,
+          "end_line": 19
+        }
+      ],
+      "attributes": [
+        {
+          "name": "student",
+          "type": "Student",
+          "visibility": "private"
+        },
+        {
+          "name": "course",
+          "type": "Course",
+          "visibility": "private"
+        },
+        {
+          "name": "score",
+          "type": "OptionalDouble",
+          "visibility": "private"
+        }
+      ],
+      "methods": []
+    },
+    {
+      "id": "course",
+      "label": "Course",
+      "kind": "class",
+      "row": 1,
+      "col": 2,
+      "sublabel": "Một môn có nhiều người học",
+      "sources": [
+        {
+          "path": "month2_array_list_statistics/src/main/java/week7/thursday/Course.java",
+          "line": 16,
+          "end_line": 63
+        }
+      ],
+      "attributes": [
+        {
+          "name": "code",
+          "type": "String",
+          "visibility": "private"
+        },
+        {
+          "name": "credits",
+          "type": "int",
+          "visibility": "private"
+        }
+      ],
+      "methods": []
+    }
+  ],
+  "relationships": [
+    {
+      "id": "owns",
+      "to": "enrollment",
+      "kind": "composition",
+      "from": "service",
+      "label": "quản lý"
+    },
+    {
+      "id": "who",
+      "to": "student",
+      "kind": "association",
+      "from": "enrollment",
+      "label": "sinh viên"
+    },
+    {
+      "id": "what",
+      "to": "course",
+      "kind": "association",
+      "from": "enrollment",
+      "label": "môn học"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Ví dụ S001",
+      "items": [
+        "Enrollment 1 → S001 + JAVA + 8 điểm",
+        "Enrollment 2 → S001 + SQL + 6 điểm",
+        "Course JAVA còn được dùng chung bởi S007."
+      ]
+    }
+  ]
+}

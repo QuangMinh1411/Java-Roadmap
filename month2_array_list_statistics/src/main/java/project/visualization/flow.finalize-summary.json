@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "finalize",
+  "status": "pass",
+  "type": "workflow",
+  "quality": "showcase",
+  "specification": {
+    "path": "/Users/quangminh/Documents/Backend/Java/JavaRoadmap/month2_array_list_statistics/src/main/java/project/visualization/flow.json",
+    "sha256": "50edc1e92b28f241c226223512fdaebd5637b63f89a077a3234a4cd61d8570c5",
+    "bytes": 4198
+  },
+  "artifact": {
+    "path": "/Users/quangminh/Documents/Backend/Java/JavaRoadmap/month2_array_list_statistics/src/main/java/project/visualization/flow.html",
+    "sha256": "9ff6fc892814db34796e081e012280ba01f9b8ca51bade1a8584392ab7726234",
+    "bytes": 935218
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "pass"
+  },
+  "diagnostics": [],
+  "diagnosticSummary": {
+    "total": 0,
+    "shown": 0,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "/Users/quangminh/Documents/Backend/Java/JavaRoadmap/month2_array_list_statistics/src/main/java/project/visualization/flow.finalize.json",
+    "summaryReceipt": "/Users/quangminh/Documents/Backend/Java/JavaRoadmap/month2_array_list_statistics/src/main/java/project/visualization/flow.finalize-summary.json",
+    "browserCheckReceipt": "/Users/quangminh/Documents/Backend/Java/JavaRoadmap/month2_array_list_statistics/src/main/java/project/visualization/flow.browser-check.json"
+  },
+  "repositoryReferences": {
+    "status": "verified",
+    "revision": "33e134a18e36d490ca3964f65cbac60cce9b80c5",
+    "count": 7
+  },
+  "update": {
+    "status": "current",
+    "installedVersion": "3.3.5",
+    "availableVersion": "3.3.5",
+    "releaseNotes": null,
+    "checkedAt": "2026-12-15T16:22:22.460Z",
+    "source": "cache",
+    "noticeRequired": false,
+    "noticeText": null
+  },
+  "visualReview": "not-requested",
+  "durationMs": 4430,
+  "browserCheck": {
+    "requested": true,
+    "ran": true
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "7240c23a-288f-41f0-bd26-b0c4f342d037",
+  "status": "current",
+  "command": "deliver",
+  "type": "class",
+  "input": "/Users/quangminh/Documents/Backend/Java/JavaRoadmap/month2_array_list_statistics/src/main/java/project/visualization/policies.json",
+  "output": "/Users/quangminh/Documents/Backend/Java/JavaRoadmap/month2_array_list_statistics/src/main/java/project/visualization/policies.html",
+  "specification": {
+    "sha256": "66312997cc084fe7851cb0e1f69e3add01ebbd1fd0a883e17678c85e74a8b56e",
+    "bytes": 4811
+  },
+  "artifact": {
+    "sha256": "f8e01d3d40f57e8dfc350527f26c3956f50f5b47b02a067698c6f966f6ead9c1",
+    "bytes": 940201
+  }
+}
