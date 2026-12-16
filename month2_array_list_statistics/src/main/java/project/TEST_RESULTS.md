@@ -24,7 +24,7 @@ Các kết quả dưới đây được trích từ console thực tế trên JD
 | 15 | abc → 99 → 1 → S099 → /huy → 2 → 0 | Lỗi lựa chọn, hủy thêm sinh viên rồi thoát | Hai lỗi chọn số 0..10, Đã hủy thao tác, vẫn 11 sinh viên, Đã thoát Gradebook. |
 
 **53/53 kiểm tra nghiệp vụ đạt** trong `project.GradebookChecks`.
-**98/98 kiểm tra menu MVC đạt** trong `project.GradebookMvcChecks`.
+**98/98 kiểm tra menu Gradebook đạt** trong `project.GradebookCliChecks`.
 
 Bộ menu còn kiểm tra các trường hợp sau.
 
@@ -34,8 +34,8 @@ Bộ menu còn kiểm tra các trường hợp sau.
 - EOF giữa chừng ở thêm sinh viên, thêm môn, đăng ký, cập nhật điểm, xem, tìm và đổi policy.
 - Mã không tồn tại, ghi điểm vào môn chưa đăng ký, mã trùng và đăng ký trùng.
 - Enter ở tìm tên trả toàn bộ danh sách, chữ tiếng Việt có dấu tổ hợp khớp tên.
-- Hai controller dùng chung service vẫn giữ lựa chọn policy riêng.
-- View hiển thị dấu chấm thập phân cả khi locale mặc định là Đức.
+- Hai phiên CLI dùng chung service vẫn giữ lựa chọn policy riêng.
+- Console hiển thị dấu chấm thập phân cả khi locale mặc định là Đức.
 - Menu hoạt động với danh mục rỗng, hướng dẫn thêm dữ liệu trước khi đăng ký.
 
 Xem [README](README.md) để biên dịch, chạy chương trình và tái hiện các kiểm tra.

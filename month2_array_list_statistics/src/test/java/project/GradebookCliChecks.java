@@ -7,14 +7,12 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Objects;
 import java.util.Scanner;
-import project.controller.GradebookController;
 import project.fixture.GradebookFixture;
 import project.model.Evaluation;
 import project.service.GradebookService;
-import project.view.ConsoleGradebookView;
 
-/** Kiểm tra các phiên menu qua Controller, Service và View thực. */
-public final class GradebookMvcChecks {
+/** Kiểm tra các phiên menu qua giao diện console và service. */
+public final class GradebookCliChecks {
     private static int passed;
 
     public static void main(String[] args) {
@@ -29,11 +27,11 @@ public final class GradebookMvcChecks {
         checkCancellation();
         checkEofDuringForms();
         checkSessionTermination();
-        checkIndependentControllers();
+        checkIndependentSessions();
         checkSearch();
         checkEmptyCatalog();
-        checkViewFormatting();
-        System.out.println("PASS " + passed + " kiểm tra menu MVC");
+        checkConsoleFormatting();
+        System.out.println("PASS " + passed + " kiểm tra menu Gradebook");
     }
 
     private static void checkCreateAndUpdate() {
@@ -173,7 +171,7 @@ public final class GradebookMvcChecks {
         equal(false, run(book, "").contains("Lỗi:"));
     }
 
-    private static void checkIndependentControllers() {
+    private static void checkIndependentSessions() {
         GradebookService book = GradebookFixture.create();
         contains(run(book, "10\n2\n7\nS001\n0\n"), "7.333333 | Xếp loại: chưa đạt");
         contains(run(book, "7\nS001\n0\n"), "7.333333 | Xếp loại: đạt");
@@ -194,16 +192,16 @@ public final class GradebookMvcChecks {
         equal(0, book.enrollmentsOf("S011").size());
     }
 
-    private static void checkViewFormatting() {
+    private static void checkConsoleFormatting() {
         Locale previous = Locale.getDefault();
         try {
             Locale.setDefault(Locale.GERMANY);
             ByteArrayOutputStream bytes = new ByteArrayOutputStream();
-            ConsoleGradebookView view = new ConsoleGradebookView(new Scanner("một dòng\n"),
+            GradebookConsole console = new GradebookConsole(new Scanner(" 7 \n"),
                     new PrintStream(bytes, true, StandardCharsets.UTF_8));
-            equal("một dòng", view.prompt("Nhập tên:").orElseThrow());
-            equal(true, view.readLine().isEmpty());
-            view.showEvaluation(new Evaluation(22.0 / 3, "đạt"));
+            equal("7", console.readMenuChoice().orElseThrow());
+            equal(true, console.readMenuChoice().isEmpty());
+            console.showEvaluation(new Evaluation(22.0 / 3, "đạt"));
             contains(bytes.toString(StandardCharsets.UTF_8), "7.333333 | Xếp loại: đạt");
         } finally {
             Locale.setDefault(previous);
@@ -214,7 +212,7 @@ public final class GradebookMvcChecks {
         ByteArrayOutputStream bytes = new ByteArrayOutputStream();
         try (Scanner input = new Scanner(commands);
              PrintStream output = new PrintStream(bytes, true, StandardCharsets.UTF_8)) {
-            new GradebookController(book, new ConsoleGradebookView(input, output)).run();
+            new GradebookCli(book, new GradebookConsole(input, output)).run();
         }
         return bytes.toString(StandardCharsets.UTF_8);
     }

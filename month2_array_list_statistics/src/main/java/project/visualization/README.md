@@ -1,11 +1,9 @@
-# Mô phỏng Gradebook trước MVC
+# Mô phỏng Gradebook trước khi có menu đánh số
 
-Mô phỏng này dùng giao diện gõ lệnh trước MVC và trước menu đánh số, tại commit `33e134a`.
-Trong cấu trúc hiện tại, các thao tác `execute`, `showStudent` và trường `policy`
-được chuyển từ `GradebookCli` sang `controller/GradebookController`. Nhập/xuất
-console thuộc `view/ConsoleGradebookView`. Xem [README hiện tại](../README.md)
-để đọc sơ đồ MVC và luồng menu hiện tại. Xem bảng điểm bằng mục 7, đổi policy bằng mục 10. Các đoạn mã trích dẫn trong mô phỏng vẫn là
-phiên bản đã gắn commit, nên có thể dùng để so sánh trước và sau khi cấu trúc lại.
+Mô phỏng dùng giao diện gõ lệnh tại commit `33e134a`. Trong phiên bản hiện tại,
+`GradebookCli` điều phối menu và giữ chính sách xếp loại, còn `GradebookConsole`
+đọc biểu mẫu và hiển thị kết quả. Chọn mục 7 để xem bảng điểm và mục 10 để đổi
+chính sách xếp loại. Sơ đồ lớp và luồng menu nằm trong [README hiện tại](../README.md).
 
 Mở [gradebook-interactive.html](gradebook-interactive.html) trực tiếp bằng Chrome, Edge
 hoặc Firefox. Tệp HTML chứa sẵn sơ đồ, mã trích dẫn và phần điều khiển, dùng được ngoại tuyến.

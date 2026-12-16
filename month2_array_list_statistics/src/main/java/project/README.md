@@ -1,4 +1,4 @@
-# Gradebook MVC · Menu console
+# Gradebook · Menu console
 
 Gradebook quản lý sinh viên, môn học, lượt đăng ký và điểm bằng menu đánh số.
 Chương trình hỏi từng thông tin trên một dòng. Khi khởi động,
@@ -14,7 +14,7 @@ Cần JDK 25. Từ thư mục gốc JavaRoadmap, chạy trong cùng một termin
 cd month2_array_list_statistics
 javac -encoding UTF-8 -d target/gradebook-menu -sourcepath src/main/java \
   src/main/java/project/GradebookCli.java \
-  src/test/java/project/GradebookChecks.java src/test/java/project/GradebookMvcChecks.java
+  src/test/java/project/GradebookChecks.java src/test/java/project/GradebookCliChecks.java
 java -cp target/gradebook-menu project.GradebookCli
 ```
 
@@ -63,16 +63,12 @@ Nhập `8.5` bằng dấu chấm. Để giữ nguyên điểm cũ và trở về
 Mã hoặc tên trống sẽ được yêu cầu nhập lại. Mã trùng, mã không tồn tại và đăng ký
 trùng được service từ chối, sau đó chương trình quay về menu chính.
 
-## Cấu trúc MVC
+## Cấu trúc dự án
 
 ```text
 project/
 ├── GradebookCli.java
-├── controller/
-│   └── GradebookController.java
-├── view/
-│   ├── GradebookView.java
-│   └── ConsoleGradebookView.java
+├── GradebookConsole.java
 ├── model/
 │   ├── Student.java
 │   ├── Course.java
@@ -91,51 +87,43 @@ project/
 
 | Thành phần | Trách nhiệm |
 |---|---|
-| [GradebookCli](GradebookCli.java) | Tạo service có dữ liệu mẫu, view console và controller, rồi gọi `run()`. |
-| [GradebookController](controller/GradebookController.java) | Điều phối menu, thu thập dữ liệu biểu mẫu, giữ policy, gọi service và xử lý lỗi. |
-| [GradebookView](view/GradebookView.java) | Hợp đồng đọc dòng, hỏi thông tin và hiển thị dữ liệu. |
-| [ConsoleGradebookView](view/ConsoleGradebookView.java) | Dùng Scanner, PrintStream, in menu, câu hỏi và kết quả. |
+| [GradebookCli](GradebookCli.java) | Khởi động chương trình, điều phối menu, giữ chính sách xếp loại của phiên và gọi service. |
+| [GradebookConsole](GradebookConsole.java) | Đọc và kiểm tra dữ liệu biểu mẫu, in menu, kết quả và lỗi. |
 | [GradebookService](service/GradebookService.java) | Lưu trạng thái sổ điểm, bảo vệ đăng ký, cập nhật điểm, tìm kiếm, tính trung bình và xếp hạng. |
 | [Student](model/Student.java), [Course](model/Course.java), [Enrollment](model/Enrollment.java) | Mô hình dữ liệu và các bất biến của từng đối tượng. |
-| [Evaluation](model/Evaluation.java), [RankedStudent](model/RankedStudent.java) | Các record kết quả để truyền từ service qua controller đến view. |
+| [Evaluation](model/Evaluation.java), [RankedStudent](model/RankedStudent.java) | Các record kết quả do service trả về để hiển thị. |
 | [GradingPolicy](model/policy/GradingPolicy.java) | Interface và hai lớp thực hiện thuật toán xếp loại. |
 | [GradebookFixture](fixture/GradebookFixture.java) | Tạo dữ liệu mẫu bằng các phương thức service. |
 
-Model trong MVC này bao gồm dữ liệu thuộc `model` và nghiệp vụ thuộc `service`.
-Controller nhận service và view qua constructor. Cách truyền đối tượng này là
-dependency injection bằng Java thuần. View nhận các đối tượng kết quả để hiển thị.
-Service không dùng Scanner, PrintStream hoặc tham chiếu đến view/controller.
+`GradebookCli` nhận service và console qua constructor. Kiểm thử dùng cùng luồng
+menu với đầu vào và đầu ra trong bộ nhớ. `GradebookService` xử lý nghiệp vụ trên
+các đối tượng thuộc `model`.
 
 ```mermaid
 flowchart LR
-    User[Người dùng] -->|chọn số và nhập từng trường| View[ConsoleGradebookView]
-    Controller[GradebookController] -->|showMenu và prompt| View
-    View -->|Optional chứa dữ liệu nhập| Controller
-    Controller -->|gọi nghiệp vụ khi đủ dữ liệu| Model[GradebookService và model]
-    Model -->|dữ liệu hoặc ngoại lệ| Controller
-    Controller -->|yêu cầu hiển thị| View
-    View -->|kết quả hoặc lỗi| User
+    User[Người dùng] <-->|nhập lựa chọn và xem kết quả| Console[GradebookConsole]
+    Cli[GradebookCli] <-->|đọc biểu mẫu và hiển thị| Console
+    Cli <-->|gọi nghiệp vụ và nhận kết quả| Service[GradebookService]
 ```
 
 ## Luồng đăng ký theo menu
 
-1. `main()` lắp ghép các đối tượng. `GradebookController.run()` yêu cầu view in menu
-   rồi gọi `prompt()` để nhận lựa chọn.
-2. Chọn 1 gọi `addStudent()`. Controller đọc mã và họ tên, sau đó mới gọi
+1. `GradebookCli.main()` tạo service có dữ liệu mẫu và console. `run()` gọi
+   `console.readMenuChoice()` để hiển thị menu và nhận lựa chọn.
+2. Chọn 1 gọi `addStudent()`. Console đọc mã và họ tên, sau đó CLI gọi
    `book.addStudent(id, name)`. Service chuẩn hóa mã, tạo Student và kiểm tra trùng.
-3. Chọn 3 gọi `addCourse()`. Controller đọc mã, tên, tín chỉ. `readCredits()` lặp đến
-   khi nhận được số nguyên dương hoặc người dùng hủy. Service kiểm tra lại bất biến.
-4. Chọn 5 gọi `enrollStudent()`. Controller lấy hai danh sách để view hiển thị,
+3. Chọn 3 gọi `addCourse()`. Console đọc mã, tên và tín chỉ. `readCredits()` yêu cầu
+   nhập lại khi tín chỉ sai. Service kiểm tra lại bất biến.
+4. Chọn 5 gọi `enrollStudent()`. CLI lấy hai danh sách để console hiển thị,
    đọc mã sinh viên, kiểm tra sinh viên tồn tại, rồi đọc mã môn và gọi `enroll()`.
 5. Service tra đối tượng Student và Course. `indexOf()` kiểm tra cặp đã đăng ký.
    Nếu hợp lệ, service thêm Enrollment với `OptionalDouble.empty()`.
-6. Controller báo đăng ký thành công, rồi vòng lặp in lại menu.
+6. Console báo đăng ký thành công, rồi vòng lặp in lại menu.
    Chọn 6 để nhập điểm, chọn 7 để xem kết quả.
 
 Mỗi biểu mẫu hoàn tất việc đọc dữ liệu trước khi gọi phương thức thay đổi trạng thái.
-Nếu người dùng nhập `/huy`, controller bắt `CancelledForm` và quay về menu.
-Nếu view trả `Optional.empty()`, `EndOfInput` kết thúc phiên. Cả hai trường hợp đều
-không gọi thao tác ghi của biểu mẫu đang nhập dở.
+Khi người dùng nhập `/huy`, console báo `CancelledForm` để CLI quay về menu.
+Khi hết đầu vào giữa biểu mẫu, console báo `EndOfInput` để CLI kết thúc phiên.
 
 ## Quan hệ Student–Course–Enrollment
 
@@ -153,24 +141,20 @@ Course JAVA. Điểm nằm trong Enrollment để mỗi sinh viên có điểm r
 
 ```mermaid
 classDiagram
-    class GradebookController {
+    class GradebookCli {
         -GradebookService book
-        -GradebookView view
+        -GradebookConsole console
         -GradingPolicy policy
-        +run()
-        -execute(choice)
-        -enrollStudent()
+        +main(args)
+        ~run()
     }
-    class GradebookView {
-        <<interface>>
-        +showMenu()
-        +prompt(label) Optional
-        +showStudentDetails(student, enrollments)
-        +showEvaluation(evaluation)
-    }
-    class ConsoleGradebookView {
+    class GradebookConsole {
         -Scanner input
         -PrintStream output
+        ~readMenuChoice() Optional
+        ~readPolicyChoice() String
+        ~readText(label) String
+        ~showStudentDetails(student, enrollments)
     }
     class GradebookService {
         -Map students
@@ -202,10 +186,9 @@ classDiagram
         <<interface>>
         +classify(average) String
     }
-    GradebookController --> GradebookView
-    GradebookController --> GradebookService
-    GradebookController --> GradingPolicy
-    GradebookView <|.. ConsoleGradebookView
+    GradebookCli --> GradebookConsole
+    GradebookCli --> GradebookService
+    GradebookCli --> GradingPolicy
     GradebookService "1" *-- "0..*" Enrollment
     GradebookService --> Student
     GradebookService --> Course
@@ -227,31 +210,31 @@ Chọn `7`, nhập `S001` để theo dõi ví dụ chuẩn.
 ```mermaid
 sequenceDiagram
     actor User as Người dùng
-    participant View as ConsoleGradebookView
-    participant Controller as GradebookController
+    participant Console as GradebookConsole
+    participant Cli as GradebookCli
     participant Book as GradebookService
     participant Policy as GradingPolicy thực tế
-    Controller->>View: showMenu và prompt
-    User->>View: 7
-    View-->>Controller: "7"
-    Controller->>View: prompt mã sinh viên
-    User->>View: S001
-    View-->>Controller: "S001"
-    Controller->>Book: findStudent và enrollmentsOf
-    Book-->>Controller: Student và các đăng ký
-    Controller->>View: showStudentDetails
-    Controller->>Book: evaluate("S001", policy)
+    Cli->>Console: readMenuChoice()
+    User->>Console: 7
+    Console-->>Cli: "7"
+    Cli->>Console: readText() để nhập mã sinh viên
+    User->>Console: S001
+    Console-->>Cli: "S001"
+    Cli->>Book: findStudent và enrollmentsOf
+    Book-->>Cli: Student và các đăng ký
+    Cli->>Console: showStudentDetails
+    Cli->>Book: evaluate("S001", policy)
     Book->>Book: weightedAverage("S001")
     Book->>Policy: classify(22/3)
     Policy-->>Book: chuỗi xếp loại
-    Book-->>Controller: Evaluation
-    Controller->>View: showEvaluation
-    View-->>User: trung bình và xếp loại
+    Book-->>Cli: Evaluation
+    Cli->>Console: showEvaluation
+    Console-->>User: trung bình và xếp loại
 ```
 
 S001 có JAVA 8 điểm với 2 tín chỉ và SQL 6 điểm với 1 tín chỉ.
 Tổng có trọng số là `8 × 2 + 6 × 1 = 22`, tổng tín chỉ là `3`.
-Service chia được `22/3`, rồi view định dạng thành `7.333333`.
+Service chia được `22/3`, rồi console định dạng thành `7.333333`.
 
 ```java
 public Evaluation evaluate(String studentId, GradingPolicy policy) {
@@ -260,7 +243,7 @@ public Evaluation evaluate(String studentId, GradingPolicy policy) {
 }
 ```
 
-Controller giữ biến kiểu interface `GradingPolicy`, ban đầu tham chiếu một
+`GradebookCli` giữ biến kiểu interface `GradingPolicy`, ban đầu tham chiếu một
 `ThreeLevels`. Chọn 10 rồi 2 sẽ gán `new GradingPolicy.PassFromEight()` cho biến này.
 Lần chọn 7 tiếp theo truyền đối tượng mới vào `evaluate()`. JVM chọn phương thức
 `classify()` theo kiểu thực tế của đối tượng. Cơ chế này gọi là dynamic dispatch.
@@ -283,7 +266,7 @@ tín chỉ, trung bình và bảng xếp hạng. Đây là cách áp dụng Stra
 
 Interface còn giữ `@FunctionalInterface`. Có thể truyền một lambda
 `average -> average >= 7.5 ? "đạt" : "chưa đạt"` khi gọi service trực tiếp trong Java.
-Muốn chọn thêm policy trên console, bổ sung lựa chọn trong controller và menu trong view.
+Muốn chọn thêm policy trên console, bổ sung lựa chọn trong `GradebookCli` và nội dung menu trong `GradebookConsole`.
 
 ## Bất biến, OOP và xử lý lỗi
 
@@ -294,12 +277,12 @@ Muốn chọn thêm policy trên console, bổ sung lựa chọn trong controlle
   Khi cập nhật điểm, service tạo Enrollment hợp lệ trước khi thay phần tử trong danh sách.
   Điểm 11 không thể thay thế điểm cũ. Bản sao danh sách lấy trước lần cập nhật vẫn giữ
   các phần tử cũ. `List.copyOf` sao chép nông, các đối tượng bất biến giúp bảo vệ cả dữ liệu bên trong.
-- **Trừu tượng hóa**. Controller làm việc qua GradebookView và các phương thức service.
-  Chi tiết đọc console và cấu trúc lưu trữ được đóng gói tại nơi phụ trách.
+- **Trừu tượng hóa**. `GradebookCli` gọi các phương thức của `GradebookConsole` và
+  `GradebookService`. Hai lớp đóng gói cách đọc dữ liệu và cách lưu sổ điểm.
 - **Quan hệ chứa**. Service quản lý các Enrollment. Mỗi Enrollment tham chiếu đến
   Student và Course dùng chung trong danh mục.
 - **Kế thừa kiểu và đa hình**. Hai lớp policy implements cùng interface và ghi đè
-  classify bằng `@Override`. View console cũng triển khai GradebookView.
+  `classify()` bằng `@Override`.
 
 Mã và tên phải có nội dung. Mã được strip rồi viết hoa với `Locale.ROOT`.
 Tên được giữ dấu, bỏ khoảng trắng hai đầu. Nhiều sinh viên có thể cùng tên.
@@ -318,7 +301,7 @@ Xếp hạng theo trung bình giảm dần, hòa điểm thì theo mã tăng d�
 điểm và tín chỉ bằng BigDecimal, chia bằng DECIMAL128 rồi chuyển sang double để so sánh.
 Sáu chữ số thập phân chỉ dùng để hiển thị. S002 và S007 cùng 49/6, nên S002 đứng trước.
 
-Controller kiểm tra đầu vào để hướng dẫn nhập lại ngay tại biểu mẫu.
+`GradebookConsole` kiểm tra đầu vào để hướng dẫn nhập lại ngay tại biểu mẫu.
 Model/service vẫn kiểm tra bất biến khi được gọi trực tiếp, như trong kiểm thử.
 
 ## Kiểm thử và demo 5 phút
@@ -327,13 +310,13 @@ Sau khi biên dịch, chạy từ thư mục module.
 
 ```sh
 java -cp target/gradebook-menu project.GradebookChecks
-java -cp target/gradebook-menu project.GradebookMvcChecks
+java -cp target/gradebook-menu project.GradebookCliChecks
 java -cp target/gradebook-menu project.GradebookCli < src/main/java/project/demo-input.txt
 ```
 
 [GradebookChecks](../../../test/java/project/GradebookChecks.java) có 53 kiểm tra nghiệp vụ.
-[GradebookMvcChecks](../../../test/java/project/GradebookMvcChecks.java) có 98 kiểm tra menu,
-nhập lại, hủy, EOF, policy và định dạng view. Cả hai ném AssertionError khi sai kết quả,
+[GradebookCliChecks](../../../test/java/project/GradebookCliChecks.java) có 98 kiểm tra menu,
+nhập lại, hủy, EOF, policy và định dạng đầu ra. Cả hai ném AssertionError khi sai kết quả,
 không cần bật `-ea`. [TEST_RESULTS.md](TEST_RESULTS.md) ghi 15 ca menu đã chạy,
 có đầu vào và expected/actual. [demo-input.txt](demo-input.txt) tái hiện phiên đó.
 
@@ -344,7 +327,7 @@ có đầu vào và expected/actual. [demo-input.txt](demo-input.txt) tái hiệ
 | 2:00–2:45 | Chọn 6 nhập 8.5 rồi chọn 7 để xem S011. |
 | 2:45–3:30 | Xem S001 bằng mục 7, chọn 10 rồi 2, xem lại để thấy nhãn đổi và trung bình giữ nguyên. |
 | 3:30–4:15 | Chọn 6, nhập S001, JAVA, 11. Sau lỗi nhập /huy rồi xem lại điểm 8. |
-| 4:15–5:00 | Chọn 0, chạy cả hai bộ kiểm tra, mở sơ đồ MVC và chỉ ra trách nhiệm từng lớp. |
+| 4:15–5:00 | Chọn 0, chạy cả hai bộ kiểm tra, mở sơ đồ lớp và chỉ ra trách nhiệm từng lớp. |
 
 Một quyết định thiết kế là thu thập toàn bộ biểu mẫu trước khi thay đổi dữ liệu.
 Nhờ đó /huy hoặc EOF không tạo sinh viên, môn hay đăng ký dở dang. Kiểm thử EOF
@@ -353,10 +336,10 @@ cũng kiểm tra trường hợp đã chọn sinh viên và môn nhưng chưa nh
 ## Mô phỏng tương tác của phiên bản trước
 
 [Mô phỏng Gradebook tương tác](visualization/gradebook-interactive.html) giữ snapshot
-mã nguồn tại commit `33e134a`, dùng giao diện gõ lệnh trước MVC và trước menu đánh số.
+mã nguồn tại commit `33e134a`, dùng giao diện gõ lệnh trước khi có menu đánh số.
 Mô phỏng vẫn giải thích quan hệ đối tượng và cách đổi policy, nhưng đoạn mã CLI và
-các thao tác nhập thuộc phiên bản cũ. Ở bản hiện tại, điều phối nằm trong controller,
-nhập/xuất nằm trong view, xem điểm bằng mục 7 và đổi policy bằng mục 10.
+các thao tác nhập thuộc phiên bản cũ. Trong menu hiện tại, xem điểm bằng mục 7
+và đổi chính sách xếp loại bằng mục 10.
 Xem [ghi chú mô phỏng](visualization/README.md) để đối chiếu phiên bản.
 
 Tài liệu kiến thức liên quan gồm
