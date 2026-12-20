@@ -1,0 +1,7 @@
+package week9.monday;
+
+public class MissingSemicolon {
+    public static void main(String[] args) {
+        System.out.println("Hello")
+    }
+}

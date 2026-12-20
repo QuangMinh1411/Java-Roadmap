@@ -1,0 +1,8 @@
+package week9.monday;
+
+public class VariableNameError {
+    public static void main(String[] args) {
+        int score = 7;
+        System.out.println(scroe);
+    }
+}

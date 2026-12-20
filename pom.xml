@@ -12,6 +12,7 @@
     <modules>
         <module>month1_introduction_problemsolving</module>
         <module>month2_array_list_statistics</module>
+        <module>month3_exception_collections_junit</module>
     </modules>
 
     <properties>

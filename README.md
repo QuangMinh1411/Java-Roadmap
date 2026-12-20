@@ -30,7 +30,7 @@ Cách học mỗi chủ đề:
 Java-Roadmap/
 ├── README.md
 ├── ProjectJava.md                         # Đặc tả capstone cuối lộ trình
-├── pom.xml                                # Maven parent, khai báo hai module
+├── pom.xml                                # Maven parent, khai báo các module
 ├── month1_introduction_problemsolving/
 │   ├── pom.xml
 │   ├── labs/                              # Lab lỗi Java, package và classpath
@@ -40,9 +40,11 @@ Java-Roadmap/
 │       ├── week3/
 │       ├── week4/                         # Có README và bộ kiểm thử riêng
 │       └── project/                       # StudyTools, demo, test và sơ đồ HTML
-└── month2_array_list_statistics/
-    ├── pom.xml
-    └── src/main/java/week5/                # Tài liệu mảng và ArrayList
+├── month2_array_list_statistics/
+│   ├── pom.xml
+│   └── src/main/java/week5/                # Tài liệu mảng và ArrayList
+└── month3_exception_collections_junit/
+    └── pom.xml                            # Cấu hình JUnit 5
 ```
 
 Một số thư mục tuần được chia tiếp theo ngày và nhóm bài (`jfp`, `LJ`). Tên package Java đi theo cấu trúc này và có phân biệt chữ hoa/thường.
@@ -140,7 +142,13 @@ java -cp month1_introduction_problemsolving/target/studytools project.tests.Stud
 
 ## Kiểm thử
 
-Các test Java hiện là chương trình có `main()` trong `src/main/java`, chưa tích hợp JUnit/Surefire. Vì vậy `mvn test` không tự chạy các bộ kiểm thử này; cần gọi trực tiếp sau `mvn compile`:
+Module tháng 3 dùng JUnit 5. Đặt các lớp kiểm thử trong `src/test/java` của module và chạy từ thư mục gốc:
+
+```sh
+mvn -pl month3_exception_collections_junit test
+```
+
+Các bộ kiểm thử dưới đây dùng `main()` trong `src/main/java`. Sau khi chạy `mvn compile`, gọi trực tiếp từng lớp:
 
 ```sh
 java -cp month1_introduction_problemsolving/target/classes project.tests.StudyToolsCliTest
