@@ -51,8 +51,8 @@ Một số thư mục tuần được chia tiếp theo ngày và nhóm bài (`jf
 
 ## Môi trường
 
-- **JDK 25**: `pom.xml` hiện đặt `maven.compiler.source` và `maven.compiler.target` là `25`. Cần cả `java` và `javac` trên `PATH`.
-- **Maven** để biên dịch các module cùng lúc. Các lệnh bên dưới đã được kiểm tra với Maven 3.9.9 và JDK 25.0.2. Repository chưa có Maven Wrapper (`mvnw`).
+- **JDK 21** trở lên để biên dịch các module với `maven.compiler.release=21`. Cần cả `java` và `javac` trên `PATH`.
+- **Maven Wrapper** tải và chạy Maven 3.9.9. Dùng `./mvnw` trên macOS/Linux hoặc `.\mvnw.cmd` trong PowerShell.
 - **Git** để clone; **Python 3** nếu chạy bộ kiểm thử console M01 bổ sung.
 - IntelliJ IDEA có thể dùng để đọc mã, chạy từng `main()` và debug. Bài Swing cần môi trường có giao diện đồ họa.
 
@@ -61,10 +61,8 @@ Kiểm tra công cụ:
 ```sh
 java -version
 javac -version
-mvn -version
+./mvnw -version
 ```
-
-Java được Maven sử dụng cũng cần là JDK 25. Yêu cầu Java 17/21 trong tài liệu capstone áp dụng cho dự án tương lai; cấu hình bài tập hiện tại dùng Java 25.
 
 ## Clone và chạy nhanh
 
@@ -73,7 +71,7 @@ Các lệnh trong README chạy từ thư mục gốc repository, trừ khi có 
 ```sh
 git clone https://github.com/QuangMinh1411/Java-Roadmap.git
 cd Java-Roadmap
-mvn compile
+./mvnw compile
 java -cp month1_introduction_problemsolving/target/classes project.StudyToolsCli
 ```
 
@@ -104,7 +102,7 @@ Xem thêm [hướng dẫn StudyTools](month1_introduction_problemsolving/src/mai
 
 ### Chạy một bài tập bất kỳ
 
-Sau `mvn compile`, dùng **tên lớp đầy đủ gồm package**:
+Sau `./mvnw compile`, dùng **tên lớp đầy đủ gồm package**:
 
 ```sh
 java -cp month1_introduction_problemsolving/target/classes week1.monday.jfp.HelloJava
@@ -136,7 +134,7 @@ java -cp month1_introduction_problemsolving/target/studytools project.tests.Stud
 ### Chạy trong IntelliJ IDEA
 
 1. Mở `pom.xml` ở thư mục gốc dưới dạng Maven project.
-2. Đặt Project SDK và Maven Runner JRE là JDK 25; tải lại Maven project.
+2. Đặt Project SDK và Maven Runner JRE là JDK 21 trở lên rồi tải lại Maven project.
 3. Mở lớp có `public static void main(String[] args)`, nhấn Run cạnh phương thức.
 4. Nhập dữ liệu tại cửa sổ Run; dùng Debug để quan sát biến và vòng lặp.
 
@@ -145,10 +143,10 @@ java -cp month1_introduction_problemsolving/target/studytools project.tests.Stud
 Module tháng 3 dùng JUnit 5. Đặt các lớp kiểm thử trong `src/test/java` của module và chạy từ thư mục gốc:
 
 ```sh
-mvn -pl month3_exception_collections_junit test
+./mvnw test
 ```
 
-Các bộ kiểm thử dưới đây dùng `main()` trong `src/main/java`. Sau khi chạy `mvn compile`, gọi trực tiếp từng lớp:
+Các bộ kiểm thử dưới đây dùng `main()` trong `src/main/java`. Sau khi chạy `./mvnw compile`, gọi trực tiếp từng lớp:
 
 ```sh
 java -cp month1_introduction_problemsolving/target/classes project.tests.StudyToolsCliTest
@@ -170,6 +168,6 @@ Script biên dịch trong thư mục tạm, chạy 12 ca và ghi lại `week4/te
 
 - [Lab lỗi Java](month1_introduction_problemsolving/labs/java-errors/README.md) chứa cả mã cố ý sai để luyện phân biệt lỗi biên dịch và lỗi khi chạy. Thực hiện theo hướng dẫn riêng của lab.
 - [Lab package/classpath](month1_introduction_problemsolving/labs/package-classpath/README.md) giải thích cách biên dịch và tìm lớp.
-- `invalid target release: 25`: kiểm tra JDK mà `mvn -version` báo và chuyển sang JDK 25.
+- `release version 21 not supported`: kiểm tra JDK mà `./mvnw -version` báo và chuyển sang JDK 21 trở lên.
 - `Could not find or load main class`: biên dịch trước, chạy tại thư mục gốc và kiểm tra đúng classpath/tên package.
 - Không thấy điểm dừng khi chạy bài nhập liệu: chương trình đang chờ token; đọc prompt và nhập đúng kiểu dữ liệu.
