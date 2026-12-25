@@ -118,8 +118,8 @@ flowchart TD
     Start[Bắt đầu try-with-resources] --> Open[Mở tài nguyên AutoCloseable]
     Open --> Body[Thực thi mã trong khối try]
     Body --> Check{Có xảy ra Exception?}
-    Check -- Không --> AutoClose1[JVM tự động gọi close()]
-    Check -- Có --> AutoClose2[JVM tự động gọi close()]
+    Check -- Không --> AutoClose1["JVM tự động gọi close()"]
+    Check -- Có --> AutoClose2["JVM tự động gọi close()"]
     AutoClose2 --> Catch[Chuyển sang khối catch phù hợp]
     AutoClose1 --> End[Tiếp tục chương trình]
     Catch --> End

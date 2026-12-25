@@ -153,11 +153,9 @@ public class GradebookMenuApp {
         }
 
         try {
-            double score = Double.parseDouble(rawScore);
+            double score = ScoreParser.parse(rawScore);
             Student added = service.addStudent(id, name, score);
             System.out.println("  [OK] Đã thêm: " + added);
-        } catch (NumberFormatException ex) {
-            System.out.println("  [TỪ CHỐI] Điểm không phải số hợp lệ: '" + rawScore + "'.");
         } catch (IllegalArgumentException ex) {
             System.out.println("  [TỪ CHỐI] " + ex.getMessage());
         }
